@@ -1,0 +1,10 @@
+{
+  "name": "Across",
+  "short_name": "Across",
+  "description": "A local-first cross-language integrity checker for AI evaluation data.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#101313",
+  "theme_color": "#101313",
+  "icons": []
+}
