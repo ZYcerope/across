@@ -3,10 +3,11 @@ import { buildSemanticOverlaps, createSummary, findExactOverlaps, MAX_ROWS_PER_S
 import { parseDataset, suggestLabelColumn, suggestTextColumn } from './parser';
 import type { AuditSummary, DatasetRow, WorkerResponse } from './types';
 
-const app = document.querySelector<HTMLElement>('#app');
-if (!app) {
-  throw new Error('Application root is missing.');
-}
+const app = (() => {
+  const element = document.querySelector<HTMLElement>('#app');
+  if (!element) throw new Error('Application root is missing.');
+  return element;
+})();
 
 let trainRows: DatasetRow[] = [];
 let evalRows: DatasetRow[] = [];

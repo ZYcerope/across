@@ -1,14 +1,17 @@
 import { env, pipeline } from '@huggingface/transformers';
 import { MODEL_ID } from './audit';
 
-let extractor: Awaited<ReturnType<typeof pipeline>> | null = null;
+type FeatureExtractionOutput = { data: ArrayLike<number> };
+type FeatureExtractor = (texts: string[], options: { pooling: 'mean'; normalize: true }) => Promise<FeatureExtractionOutput>;
+
+let extractor: FeatureExtractor | null = null;
 const workerScope = self as unknown as DedicatedWorkerGlobalScope;
 
 async function getExtractor() {
   if (!extractor) {
     env.useBrowserCache = true;
     env.allowLocalModels = false;
-    extractor = await pipeline('feature-extraction', MODEL_ID, { dtype: 'q8' });
+    extractor = await pipeline('feature-extraction', MODEL_ID, { dtype: 'q8' }) as unknown as FeatureExtractor;
   }
   return extractor;
 }
