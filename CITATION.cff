@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use Across, cite this software and the model listed below."
+title: "Across: Cross-Lingual AI Evaluation Integrity"
+type: software
+authors:
+  - family-names: "ZYcerope"
+license: MIT
+references:
+  - type: software
+    title: "paraphrase-multilingual-MiniLM-L12-v2 ONNX model"
+    authors:
+      - name: "Xenova"
+    year: 2023
+    url: "https://huggingface.co/Xenova/paraphrase-multilingual-MiniLM-L12-v2"
+    license: Apache-2.0
